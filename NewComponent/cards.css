@@ -1,0 +1,101 @@
+body {
+    background-color: #f4f4f4;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 40px;
+    flex-direction: column;
+}
+
+/* --- Configuração Geral (Opcional, mas recomendado) --- */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+    /* Boa prática para o layout não quebrar com padding/border */
+}
+
+/* --- O MAIS IMPORTANTE: O Layout do Card --- */
+
+.card {
+    /* 1. LIGA O FLEXBOX */
+    display: flex;
+
+    /* (Opcional) Define a direção como linha. Já é o padrão, mas bom para clareza. */
+    flex-direction: row;
+
+    /* Dando uma aparência ao card */
+    height: 500px;
+    width: 900px;
+    max-width: 100%;
+    /* Para responsividade básica */
+    margin: 0 auto;
+    /* Centraliza o card na página */
+
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    overflow: hidden;
+    /* Importante para a imagem não "vazar" */
+}
+
+/* --- Lado Esquerdo (Conteúdo) --- */
+.card-left {
+    /* 2. FAZ ESTE LADO OCUPAR 50% */
+    flex: 1;
+
+    padding: 30px;
+    /* Espaçamento interno */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Centraliza o conteúdo (título, texto) verticalmente */
+}
+
+/* --- Lado Direito (Imagem) --- */
+.card-right {
+    /* 3. FAZ ESTE LADO OCUPAR OS OUTROS 50% */
+    flex: 1;
+}
+
+/* --- AJUSTES NOS ELEMENTOS INTERNOS (para ficar bonito) --- */
+
+.profile {
+    display: flex;
+    align-items: center;
+    /* Alinha a fotinho do Muttley com o nome */
+    margin-top: 15px;
+    margin-bottom: 40px;
+}
+
+.profile img {
+    width: 60px;
+    height: 70px;
+    border-radius: 50%;
+    /* Deixa a foto redonda */
+    margin-right: 10px;
+    object-fit: cover;
+    /* Caso a imagem do Muttley não seja quadrada */
+}
+
+.card-left h1 {
+    margin-bottom: 1px;
+}
+
+.card-left p {
+    line-height: 1.6;
+    /* Melhora a leitura */
+    color: #555;
+}
+
+/* 4. ESSENCIAL: Fazer a imagem da direita preencher seu espaço */
+.card-right img {
+    width: 100%;
+    height: 100%;
+
+    /* Isso impede que a imagem fique distorcida.
+       Ela vai cobrir todo o espaço, cortando o que sobrar. */
+    object-fit: cover;
+}
